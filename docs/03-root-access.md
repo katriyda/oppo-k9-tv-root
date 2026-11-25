@@ -92,3 +92,5 @@ adb install -r libhost2-signed.apk     # 换签名需先 adb uninstall com.zz.li
 - 10-29:4445 rootserver 常驻 → **已弃用并删除**(无鉴权监听端口,等同于局域网后门)。
 - 10-29:JDWP/JDI 注入(`adb forward jdwp:<pid>` + `System.load`)→ 依赖可调试应用与 adbd,现由 `app_process + CLASSPATH` 取代。
 - 10-29 的 `/system` 持久化(adbd 包装脚本、`rootshell.rc`、`/system/bin/su`)→ 导致 adbd 崩溃循环失联,已全部移除;根因见 `docs/04-history.md`。
+- 10-28 的 `com.cvte.factory.service` JDWP 通道(入口脚本 `tools/activate.sh`)→ **该 app 已于 2026-10-30 被 `pm disable-user` 禁用**
+  (原因:非工厂模式下死循环轮询串口、占满单核,见 `docs/06-tv-debloat.md` §1.8),通道随之失效;需要时先 `pm enable com.cvte.factory.service`。

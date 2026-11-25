@@ -31,6 +31,10 @@ OCFREE_WAIT=5 bash tools/activate.sh 'cat /proc/partitions'
 6. `adb shell cat` 取回输出；
 7. 通过第二次 root 调用删除输出文件，移除 port forward。
 
+> ⚠️ **前提已失效**:自 2026-10-30 起 `com.cvte.factory.service` 已被 `pm disable-user` 禁用(原因见 `../docs/06-tv-debloat.md` §1.8),
+> 本脚本不再可用。需要它时先 `adb shell pm enable com.cvte.factory.service`(注意:该 app 会立刻回到 100% 单核忙轮询)。
+> 现行取 root 方案见 `../docs/03-root-access.md`,与它无关。
+
 限制：包装后的 payload 必须 ≤ 约 255 字节；超长命令请先写到 `/vendor/tvcertificate` 再执行脚本。
 
 注意：`jdi/JdiCall.java` 内部把触发用的 adb 目标硬编码为 `<TV_IP>:5555`；如果改 `OCFREE_SERIAL`，需要同步改源码。

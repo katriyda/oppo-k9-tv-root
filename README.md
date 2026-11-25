@@ -47,6 +47,8 @@ $ sh /data/local/tmp/su.sh     # 交互 root shell,exit 即回普通 shell
 | [`docs/03-root-access.md`](docs/03-root-access.md) | **现行 root 方案**:操作、原理、依赖产物、构建、排错 |
 | [`docs/04-history.md`](docs/04-history.md) | 历史路线与失败记录(factory 通道、无线尝试、持久化失败、失联与恢复) |
 | [`docs/05-evidence-index.md`](docs/05-evidence-index.md) | 证据索引与采集/复现命令(原始证据未公开) |
+| [`docs/06-tv-debloat.md`](docs/06-tv-debloat.md) | **电视精简计划**(分级清单、批次、回滚、实测现状;待执行) |
+| [`docs/07-tv-optimization.md`](docs/07-tv-optimization.md) | **电视优化计划**(settings/后台/画质体验;分级 + 回滚;待执行) |
 
 ## 目录结构
 
